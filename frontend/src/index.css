@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --background: 0.12 0.01 260;
+    --foreground: 0.97 0.005 260;
+    --card: 0.16 0.015 260;
+    --card-foreground: 0.97 0.005 260;
+    --popover: 0.18 0.015 260;
+    --popover-foreground: 0.97 0.005 260;
+    --primary: 0.72 0.18 220;
+    --primary-foreground: 0.08 0.01 260;
+    --secondary: 0.22 0.02 260;
+    --secondary-foreground: 0.97 0.005 260;
+    --muted: 0.22 0.02 260;
+    --muted-foreground: 0.65 0.01 260;
+    --accent: 0.65 0.22 195;
+    --accent-foreground: 0.08 0.01 260;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.97 0.005 260;
+    --border: 0.28 0.02 260;
+    --input: 0.28 0.02 260;
+    --ring: 0.72 0.18 220;
+    --chart-1: 0.72 0.18 220;
+    --chart-2: 0.65 0.22 195;
+    --chart-3: 0.75 0.18 150;
+    --chart-4: 0.72 0.2 60;
+    --chart-5: 0.68 0.22 25;
+    --sidebar: 0.14 0.01 260;
+    --sidebar-foreground: 0.97 0.005 260;
+    --sidebar-primary: 0.72 0.18 220;
+    --sidebar-primary-foreground: 0.08 0.01 260;
+    --sidebar-accent: 0.22 0.02 260;
+    --sidebar-accent-foreground: 0.97 0.005 260;
+    --sidebar-border: 0.28 0.02 260;
+    --sidebar-ring: 0.72 0.18 220;
+  }
+
+  .dark {
+    --background: 0.10 0.01 260;
+    --foreground: 0.97 0.005 260;
+    --card: 0.14 0.015 260;
+    --card-foreground: 0.97 0.005 260;
+    --popover: 0.16 0.015 260;
+    --popover-foreground: 0.97 0.005 260;
+    --primary: 0.72 0.18 220;
+    --primary-foreground: 0.08 0.01 260;
+    --secondary: 0.20 0.02 260;
+    --secondary-foreground: 0.97 0.005 260;
+    --muted: 0.20 0.02 260;
+    --muted-foreground: 0.60 0.01 260;
+    --accent: 0.65 0.22 195;
+    --accent-foreground: 0.08 0.01 260;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.97 0.005 260;
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.72 0.18 220;
+    --chart-1: 0.72 0.18 220;
+    --chart-2: 0.65 0.22 195;
+    --chart-3: 0.75 0.18 150;
+    --chart-4: 0.72 0.2 60;
+    --chart-5: 0.68 0.22 25;
+    --sidebar: 0.12 0.01 260;
+    --sidebar-foreground: 0.97 0.005 260;
+    --sidebar-primary: 0.72 0.18 220;
+    --sidebar-primary-foreground: 0.08 0.01 260;
+    --sidebar-accent: 0.20 0.02 260;
+    --sidebar-accent-foreground: 0.97 0.005 260;
+    --sidebar-border: 1 0 0 / 12%;
+    --sidebar-ring: 0.72 0.18 220;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(10, 12, 28, 0.55);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel-light {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(120, 180, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  .text-shadow-strong {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8);
+  }
+
+  .wallpaper-fade-enter {
+    opacity: 0;
+  }
+
+  .wallpaper-fade-enter-active {
+    opacity: 1;
+    transition: opacity 1.2s ease-in-out;
+  }
+
+  .wallpaper-fade-exit {
+    opacity: 1;
+  }
+
+  .wallpaper-fade-exit-active {
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+  }
+}

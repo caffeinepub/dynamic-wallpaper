@@ -1,0 +1,16 @@
+{
+  "frontend/src/index.css": "Global styles with dark cinematic OKLCH color system, Google Fonts import (Inter + Orbitron), frosted-glass utility classes, text-shadow helpers, and wallpaper transition animations.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Inter/Orbitron font families, custom border radii, glass/glow box shadows, and fade-in/pulse-soft keyframe animations.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend wallpaper operations: fetching all wallpapers, adding a new wallpaper, and removing a wallpaper with automatic cache invalidation.",
+  "frontend/src/hooks/useWallpapers.ts": "Custom hook that merges default static wallpapers with backend-stored uploaded wallpapers into a unified WallpaperItem list.",
+  "frontend/src/components/WallpaperCanvas.tsx": "Full-screen wallpaper canvas with cross-fade transitions; navigation arrows now have 44×44px minimum touch targets and tighter positioning on mobile (left-2/right-2), and dot indicators are wrapped in 44px touch-target buttons.",
+  "frontend/src/components/ClockWidget.tsx": "Live digital clock widget with responsive font sizing (text-4xl on mobile, text-6xl on sm+) and reduced padding on small screens for readability without overflow.",
+  "frontend/src/components/CalendarWidget.tsx": "Interactive monthly calendar widget with responsive width (w-52 on mobile, w-64 on sm+), smaller cell/font sizes on mobile, and 44×44px minimum touch targets on prev/next month navigation buttons.",
+  "frontend/src/components/WeatherWidget.tsx": "Weather widget with responsive text sizing (text-xs/text-2xl on mobile, text-sm/text-4xl on sm+), reduced padding on small screens, and a 44px min-height refresh button for touch accessibility.",
+  "frontend/src/components/UploadButton.tsx": "File upload button with 44×44px minimum touch target, responsive text sizing (text-xs on mobile, text-sm on sm+), and reduced padding on small screens.",
+  "frontend/src/App.tsx": "Main app component composing all widgets over WallpaperCanvas with responsive positioning (tighter offsets on mobile via sm: breakpoints) and footer attribution.",
+  "frontend/index.html": "HTML entry point with PWA manifest link, iOS apple-mobile-web-app meta tags, theme-color, apple-touch-icon, and favicon icon links for full PWA installability on iOS and Android.",
+  "frontend/public/manifest.json": "Web App Manifest defining the app name \"Dynamic Wallpaper\", short_name \"DynWall\", standalone display mode, dark theme/background color, and 192×512 icon references for Android/Chrome PWA installation.",
+  "frontend/public/sw.js": "Service worker that caches the app shell and static wallpaper assets on install, uses a cache-first strategy for static assets, bypasses cache for ICP canister and Open-Meteo API network requests, and serves cached index.html as offline fallback for navigation requests.",
+  "frontend/src/main.tsx": "App entry point that renders the React tree with QueryClient and InternetIdentity providers, and registers the service worker (/sw.js) after page load for PWA support."
+}

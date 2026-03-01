@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Dynamic Wallpaper app featuring live clock/time display, calendar, weather information, and dynamic photo/wallpaper changing capabilities. User wants to make the app installable on mobile (PWA).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App icon for Dynamic Wallpaper PWA — dark background with a stylized glowing clock face and layered landscape silhouette, flat design (pwa-icon.dim_512x512.png)\n- App icon for Dynamic Wallpaper PWA — same design scaled down (pwa-icon-192.dim_192x192.png)\n- App icon for Dynamic Wallpaper PWA — Apple touch icon version, same design (apple-touch-icon.dim_180x180.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-full-screen-wallpaper-canvas-that-fills-the-entire-viewport-and-serves-as-the-base-for-all-overlay-widgets-support-a-rotating-set-of-background-images-that-cycle-automatically-at-a-configurable-interval-e-g-every-30-seconds-users-can-also-manually-switch-to-the-next-or-previous-wallpaper-using-navigation-arrows-or-a-thumbnail-strip",
+      "title": "Create a full-screen wallpaper canvas that fills the entire viewport and serves as the base for all overlay widgets. Support a rotating set of background images that cycle automatically at a configurable interval (e.g., every 30 seconds). Users can also manually switch to the next or previous wallpaper using navigation arrows or a thumbnail strip.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-a-live-digital-clock-widget-on-the-wallpaper-showing-the-current-time-hours-minutes-seconds-that-updates-every-second-include-the-current-date-day-of-week-month-day-year-below-the-time",
+      "title": "Display a live digital clock widget on the wallpaper showing the current time (hours, minutes, seconds) that updates every second. Include the current date (day of week, month, day, year) below the time.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-an-interactive-calendar-widget-on-the-wallpaper-showing-the-current-month-s-grid-with-all-days-highlight-today-s-date-allow-navigation-to-previous-and-next-months",
+      "title": "Display an interactive calendar widget on the wallpaper showing the current month's grid with all days. Highlight today's date. Allow navigation to previous and next months.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-a-weather-widget-on-the-wallpaper-showing-current-weather-conditions-fetch-weather-data-from-the-open-meteo-public-api-https-api-open-meteo-com-using-the-browser-s-geolocation-or-a-default-city-coordinate-show-temperature-weather-condition-sunny-cloudy-rainy-etc-and-an-appropriate-weather-icon-or-emoji",
+      "title": "Display a weather widget on the wallpaper showing current weather conditions. Fetch weather data from the Open-Meteo public API (https://api.open-meteo.com) using the browser's geolocation or a default city coordinate. Show temperature, weather condition (sunny, cloudy, rainy, etc.), and an appropriate weather icon or emoji.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-allow-users-to-upload-their-own-photos-as-wallpapers-via-a-file-picker-button-uploaded-photos-are-added-to-the-wallpaper-rotation-queue-persist-the-uploaded-image-list-in-the-backend-so-wallpapers-survive-page-refreshes",
+      "title": "Allow users to upload their own photos as wallpapers via a file picker button. Uploaded photos are added to the wallpaper rotation queue. Persist the uploaded image list in the backend so wallpapers survive page refreshes.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-dark-cinematic-visual-theme-with-semi-transparent-frosted-glass-widget-panels-overlaid-on-the-wallpaper-use-a-modern-sans-serif-typeface-with-large-clock-numerals-subdued-calendar-styling-and-clean-weather-card-layout-ensure-all-text-has-sufficient-contrast-against-any-background-image-using-text-shadow-or-backdrop-blur",
+      "title": "Apply a dark, cinematic visual theme with semi-transparent frosted-glass widget panels overlaid on the wallpaper. Use a modern sans-serif typeface with large clock numerals, subdued calendar styling, and clean weather card layout. Ensure all text has sufficient contrast against any background image using text-shadow or backdrop blur.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-web-app-manifest-file-frontend-public-manifest-json-that-defines-the-app-name-dynamic-wallpaper-short-name-theme-color-background-color-display-mode-standalone-start-url-and-references-to-app-icons-in-multiple-sizes-192x192-and-512x512-so-the-app-can-be-added-to-the-home-screen-on-ios-and-android",
+      "title": "Add a Web App Manifest file (frontend/public/manifest.json) that defines the app name ('Dynamic Wallpaper'), short name, theme color, background color, display mode 'standalone', start URL, and references to app icons in multiple sizes (192x192 and 512x512) so the app can be added to the home screen on iOS and Android.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-register-a-service-worker-in-the-app-entry-point-frontend-index-html-or-frontend-src-main-tsx-that-caches-the-app-shell-html-css-js-fonts-and-default-wallpaper-images-so-the-app-loads-offline-and-qualifies-as-a-pwa-installable-on-mobile-browsers",
+      "title": "Register a service worker in the app entry point (frontend/index.html or frontend/src/main.tsx) that caches the app shell (HTML, CSS, JS, fonts, and default wallpaper images) so the app loads offline and qualifies as a PWA installable on mobile browsers.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-pwa-meta-tags-to-frontend-index-html-apple-mobile-web-app-capable-apple-mobile-web-app-status-bar-style-apple-mobile-web-app-title-mobile-web-app-capable-and-apple-touch-icon-links-pointing-to-the-generated-icons-to-support-installation-on-ios-safari",
+      "title": "Add required PWA meta tags to frontend/index.html: apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, apple-mobile-web-app-title, mobile-web-app-capable, and apple-touch-icon links pointing to the generated icons, to support installation on iOS Safari.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-app-layout-is-fully-responsive-for-mobile-viewports-320px-480px-wide-widget-panels-clock-calendar-weather-upload-button-must-reflow-or-resize-gracefully-on-small-screens-without-overflowing-or-overlapping-each-other",
+      "title": "Ensure the app layout is fully responsive for mobile viewports (320px–480px wide). Widget panels (clock, calendar, weather, upload button) must reflow or resize gracefully on small screens without overflowing or overlapping each other.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Live clock and time display on wallpaper",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Calendar widget displayed on wallpaper",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Weather information display on wallpaper",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Dynamic photo/wallpaper changing (auto or scheduled)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Make app installable on mobile as a PWA (Progressive Web App) with manifest and service worker",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Dynamic Wallpaper",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

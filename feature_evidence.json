@@ -1,0 +1,87 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-web-app-manifest-file-frontend-public-manifest-json-that-defines-the-app-name-dynamic-wallpaper-short-name-theme-color-background-color-display-mode-standalone-start-url-and-references-to-app-icons-in-multiple-sizes-192x192-and-512x512-so-the-app-can-be-added-to-the-home-screen-on-ios-and-android",
+      "featureTitle": "Add a Web App Manifest file (frontend/public/manifest.json) that defines the app name ('Dynamic Wallpaper'), short name, theme color, background color, display mode 'standalone', start URL, and references to app icons in multiple sizes (192x192 and 512x512) so the app can be added to the home screen on iOS and Android.",
+      "files": [
+        "frontend/index.html",
+        "frontend/public/manifest.json"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-register-a-service-worker-in-the-app-entry-point-frontend-index-html-or-frontend-src-main-tsx-that-caches-the-app-shell-html-css-js-fonts-and-default-wallpaper-images-so-the-app-loads-offline-and-qualifies-as-a-pwa-installable-on-mobile-browsers",
+      "featureTitle": "Register a service worker in the app entry point (frontend/index.html or frontend/src/main.tsx) that caches the app shell (HTML, CSS, JS, fonts, and default wallpaper images) so the app loads offline and qualifies as a PWA installable on mobile browsers.",
+      "files": [
+        "frontend/public/sw.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-required-pwa-meta-tags-to-frontend-index-html-apple-mobile-web-app-capable-apple-mobile-web-app-status-bar-style-apple-mobile-web-app-title-mobile-web-app-capable-and-apple-touch-icon-links-pointing-to-the-generated-icons-to-support-installation-on-ios-safari",
+      "featureTitle": "Add required PWA meta tags to frontend/index.html: apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, apple-mobile-web-app-title, mobile-web-app-capable, and apple-touch-icon links pointing to the generated icons, to support installation on iOS Safari.",
+      "files": [
+        "frontend/index.html"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-app-layout-is-fully-responsive-for-mobile-viewports-320px-480px-wide-widget-panels-clock-calendar-weather-upload-button-must-reflow-or-resize-gracefully-on-small-screens-without-overflowing-or-overlapping-each-other",
+      "featureTitle": "Ensure the app layout is fully responsive for mobile viewports (320px–480px wide). Widget panels (clock, calendar, weather, upload button) must reflow or resize gracefully on small screens without overflowing or overlapping each other.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CalendarWidget.tsx",
+        "frontend/src/components/ClockWidget.tsx",
+        "frontend/src/components/UploadButton.tsx",
+        "frontend/src/components/WallpaperCanvas.tsx",
+        "frontend/src/components/WeatherWidget.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

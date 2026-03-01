@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko actor that manages a map of wallpapers (Text → ExternalBlob) with add, list, and remove operations, and includes blob storage mixin functionality.",
+  "feature_evidence.json": "Feature evidence report mapping implemented PWA and responsive-design features to their corresponding source files, components, test IDs, and confidence levels.",
+  "frontend-file-summaries.txt": "JSON dictionary of short descriptions for each frontend source file, serving as a quick reference for the purpose and key details of every frontend module.",
+  "frontend/index.css": "Global Tailwind CSS entry point defining OKLCH-based CSS custom properties for light and dark themes, including color tokens for backgrounds, borders, charts, and sidebar.",
+  "frontend/index.html": "HTML entry point that links the PWA manifest, sets iOS and Android PWA meta tags, references apple-touch-icon and favicon assets, and bootstraps the React app via main.tsx.",
+  "frontend/public/manifest.json": "Web App Manifest defining the app name 'Dynamic Wallpaper', standalone display mode, dark theme/background color, and 192×192 and 512×512 icon references for PWA installation.",
+  "frontend/public/sw.js": "Service worker that pre-caches the app shell and wallpaper assets on install, applies a cache-first strategy for static assets, bypasses cache for ICP/API network requests, and falls back to cached index.html for offline navigation.",
+  "frontend/src/App.tsx": "Root React component that layers all widgets (clock, calendar, weather, upload button) over the WallpaperCanvas with responsive positioning and a footer attribution link.",
+  "frontend/src/components/CalendarWidget.tsx": "Interactive monthly calendar widget with prev/next navigation, responsive sizing for mobile and desktop, and today's date highlighted with a blue circle.",
+  "frontend/src/components/ClockWidget.tsx": "Live digital clock widget that updates every second, displaying hours, minutes, seconds, and the full date with responsive font sizes for mobile and desktop.",
+  "frontend/src/components/UploadButton.tsx": "A button component that handles image file uploads (JPG/PNG/WebP) to the backend, showing upload progress, success, and error states with a progress bar.",
+  "frontend/src/components/WallpaperCanvas.tsx": "A full-screen wallpaper display component that cross-fades between wallpapers on a configurable timer and supports manual prev/next navigation.",
+  "frontend/src/components/WeatherWidget.tsx": "A weather widget that fetches current conditions from the Open-Meteo API using the user's geolocation (falling back to NYC), auto-refreshing every 10 minutes.",
+  "frontend/src/hooks/useActor.ts": "A hook that creates and caches an ICP backend actor (authenticated or anonymous) based on the current Internet Identity, invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an Internet Identity authentication context and provider, wrapping DFINITY's AuthClient to expose login, logout, and identity state to the React component tree.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for fetching all wallpapers, adding a wallpaper, and removing a wallpaper via the backend actor, with cache invalidation on mutations.",
+  "frontend/src/hooks/useWallpapers.ts": "Combines a set of hardcoded default wallpapers with user-uploaded wallpapers fetched from the backend into a unified WallpaperItem array.",
+  "frontend/src/index.css": "Global CSS file that imports Inter and Orbitron fonts, sets up Tailwind directives, defines OKLCH-based CSS custom properties for light/dark themes, and adds reusable component classes like glass-panel and wallpaper fade transitions.",
+  "frontend/src/main.tsx": "React app entry point that mounts the root component wrapped in QueryClientProvider and InternetIdentityProvider.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending the default theme with Inter/Orbitron fonts, OKLCH-based color tokens, custom border radii, box shadows, and animation keyframes for a dark glassmorphism UI.",
+  "project_state.json": "Project state metadata file describing the Dynamic Wallpaper app's current version, existing features (clock, calendar, weather, wallpaper upload, PWA), and required PWA icon image assets."
+}

@@ -1,0 +1,95 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T16:57:32.717Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Ensure the app layout is fully responsive for mobile viewports (320px–480px wide). Widget panels (clock, calendar, weather, upload button) must reflow or resize gracefully on small screens without overflowing or overlapping each other.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/ClockWidget.tsx",
+          "frontend/src/components/CalendarWidget.tsx",
+          "frontend/src/components/WeatherWidget.tsx",
+          "frontend/src/components/UploadButton.tsx",
+          "frontend/src/components/WallpaperCanvas.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/ClockWidget.tsx",
+          "frontend/src/components/CalendarWidget.tsx",
+          "frontend/src/components/WeatherWidget.tsx",
+          "frontend/src/components/UploadButton.tsx",
+          "frontend/src/components/WallpaperCanvas.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Add a Web App Manifest file (frontend/public/manifest.json) that defines the app name ('Dynamic Wallpaper'), short name, theme color, background color, display mode 'standalone', start URL, and references to app icons in multiple sizes (192x192 and 512x512) so the app can be added to the home screen on iOS and Android.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/manifest.json",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/public/manifest.json",
+          "frontend/index.html"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Register a service worker in the app entry point (frontend/index.html or frontend/src/main.tsx) that caches the app shell (HTML, CSS, JS, fonts, and default wallpaper images) so the app loads offline and qualifies as a PWA installable on mobile browsers.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/sw.js",
+          "frontend/src/main.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/sw.js"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Add required PWA meta tags to frontend/index.html: apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, apple-mobile-web-app-title, mobile-web-app-capable, and apple-touch-icon links pointing to the generated icons, to support installation on iOS Safari.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/index.html"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.html",
+    "frontend/public/assets/generated/apple-touch-icon.dim_180x180.png",
+    "frontend/public/assets/generated/pwa-icon-192.dim_192x192.png",
+    "frontend/public/assets/generated/pwa-icon.dim_512x512.png",
+    "frontend/public/manifest.json",
+    "frontend/public/sw.js",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CalendarWidget.tsx",
+    "frontend/src/components/ClockWidget.tsx",
+    "frontend/src/components/UploadButton.tsx",
+    "frontend/src/components/WallpaperCanvas.tsx",
+    "frontend/src/components/WeatherWidget.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

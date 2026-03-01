@@ -1,0 +1,106 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Make Dynamic Wallpaper installable as a PWA on mobile",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Add Web App Manifest to enable home screen installation on iOS and Android",
+      "acceptanceCriteria": [
+        "A manifest.json file exists in frontend/public with name, short_name, icons, start_url, display: standalone, theme_color, and background_color fields.",
+        "The manifest is linked in frontend/index.html via a <link rel=\"manifest\"> tag.",
+        "Icons at 192x192 and 512x512 are referenced in the manifest and present in frontend/public/assets/generated."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/manifest.json",
+          "operation": "create",
+          "description": "Create Web App Manifest defining app name 'Dynamic Wallpaper', short_name 'DynWall', display mode 'standalone', start_url '/', theme_color matching the app's dark blue theme, background_color, and icon references to frontend/public/assets/generated/pwa-icon.dim_512x512.png and frontend/public/assets/generated/pwa-icon-192.dim_192x192.png in sizes 512x512 and 192x192."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add <link rel=\"manifest\" href=\"/manifest.json\"> in the <head> section to link the Web App Manifest file."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Register a service worker to cache app shell and enable offline access",
+      "acceptanceCriteria": [
+        "A service worker file (e.g., sw.js) is present in frontend/public and is registered from the app entry point.",
+        "The service worker caches static assets on install and serves them from cache when offline.",
+        "Chrome / Safari on mobile shows an 'Add to Home Screen' prompt or the app meets PWA installability criteria."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/sw.js",
+          "operation": "create",
+          "description": "Create service worker that caches the app shell (HTML, CSS, JS, fonts, and default wallpaper images from frontend/public/assets/generated/wallpaper-1.dim_1920x1080.jpg through wallpaper-4.dim_1920x1080.jpg) on install event, serves cached assets on fetch when available, and allows network requests to ICP canister endpoints to bypass cache. Use a versioned cache name and implement cache-first strategy for static assets."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Register the service worker from frontend/public/sw.js after the React app mounts, using navigator.serviceWorker.register('/sw.js') wrapped in a production check and serviceWorker availability check. Handle registration success and errors gracefully."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add PWA meta tags for iOS Safari installation support",
+      "acceptanceCriteria": [
+        "frontend/index.html includes apple-mobile-web-app-capable and related meta tags.",
+        "An apple-touch-icon link referencing a 180x180 icon is present in the <head>.",
+        "On iOS Safari, the app can be added to the home screen and launches in full-screen standalone mode without browser chrome."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add iOS PWA meta tags in the <head> section: <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">, <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">, <meta name=\"apple-mobile-web-app-title\" content=\"Dynamic Wallpaper\">, <meta name=\"mobile-web-app-capable\" content=\"yes\">, and <link rel=\"apple-touch-icon\" href=\"/assets/generated/apple-touch-icon.dim_180x180.png\"> referencing the generated 180x180 Apple touch icon at frontend/public/assets/generated/apple-touch-icon.dim_180x180.png."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Ensure app layout is fully responsive for mobile viewports (320px–480px)",
+      "acceptanceCriteria": [
+        "On a 375px-wide viewport (iPhone SE), all widgets are visible and readable without horizontal scrolling.",
+        "The clock, calendar, weather, and upload button do not overlap each other on small screens.",
+        "Touch targets (navigation arrows, upload button, calendar nav) are at least 44x44px."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add responsive layout adjustments for mobile viewports using Tailwind breakpoints. Reduce widget positioning offsets and sizes on small screens (sm: and below). Ensure widgets use responsive spacing classes (p-2 sm:p-4, text-sm sm:text-base) so they reflow gracefully without overlapping on 320px–480px viewports."
+        },
+        {
+          "path": "frontend/src/components/ClockWidget.tsx",
+          "operation": "modify",
+          "description": "Apply responsive font sizing using Tailwind classes (text-2xl sm:text-4xl for clock, text-xs sm:text-sm for date) to ensure readability on small screens without overflowing the glass-panel background."
+        },
+        {
+          "path": "frontend/src/components/CalendarWidget.tsx",
+          "operation": "modify",
+          "description": "Reduce calendar grid cell padding and font sizes on mobile viewports using responsive Tailwind classes (text-xs sm:text-sm, p-1 sm:p-2). Ensure navigation buttons (prev/next month) have minimum touch target size of 44x44px using min-w-11 min-h-11 classes."
+        },
+        {
+          "path": "frontend/src/components/WeatherWidget.tsx",
+          "operation": "modify",
+          "description": "Apply responsive text sizing (text-sm sm:text-base for temperature, text-xs for description) and reduce padding on mobile viewports to prevent overflow while maintaining readability."
+        },
+        {
+          "path": "frontend/src/components/UploadButton.tsx",
+          "operation": "modify",
+          "description": "Ensure the upload button and its states meet minimum 44x44px touch target size on mobile using min-w-11 min-h-11 Tailwind classes. Apply responsive text and icon sizing (text-xs sm:text-sm) to fit smaller screens."
+        },
+        {
+          "path": "frontend/src/components/WallpaperCanvas.tsx",
+          "operation": "modify",
+          "description": "Ensure navigation arrows (prev/next) have minimum 44x44px touch targets using min-w-11 min-h-11 classes. Apply responsive sizing and positioning adjustments so arrows remain accessible and tappable on small mobile screens without overlapping widgets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "kind": "build_request",
+  "title": "Make app installable on mobile as a PWA",
+  "projectName": "Dynamic Wallpaper",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Add a Web App Manifest file (frontend/public/manifest.json) that defines the app name ('Dynamic Wallpaper'), short name, theme color, background color, display mode 'standalone', start URL, and references to app icons in multiple sizes (192x192 and 512x512) so the app can be added to the home screen on iOS and Android.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "i want this a app to install in mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A manifest.json file exists in frontend/public with name, short_name, icons, start_url, display: standalone, theme_color, and background_color fields.",
+        "The manifest is linked in frontend/index.html via a <link rel=\"manifest\"> tag.",
+        "Icons at 192x192 and 512x512 are referenced in the manifest and present in frontend/public/assets/generated."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Register a service worker in the app entry point (frontend/index.html or frontend/src/main.tsx) that caches the app shell (HTML, CSS, JS, fonts, and default wallpaper images) so the app loads offline and qualifies as a PWA installable on mobile browsers.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "i want this a app to install in mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A service worker file (e.g., sw.js) is present in frontend/public and is registered from the app entry point.",
+        "The service worker caches static assets on install and serves them from cache when offline.",
+        "Chrome / Safari on mobile shows an 'Add to Home Screen' prompt or the app meets PWA installability criteria."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add required PWA meta tags to frontend/index.html: apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, apple-mobile-web-app-title, mobile-web-app-capable, and apple-touch-icon links pointing to the generated icons, to support installation on iOS Safari.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "i want this a app to install in mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "frontend/index.html includes apple-mobile-web-app-capable and related meta tags.",
+        "An apple-touch-icon link referencing a 180x180 icon is present in the <head>.",
+        "On iOS Safari, the app can be added to the home screen and launches in full-screen standalone mode without browser chrome."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Ensure the app layout is fully responsive for mobile viewports (320px–480px wide). Widget panels (clock, calendar, weather, upload button) must reflow or resize gracefully on small screens without overflowing or overlapping each other.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "i want this a app to install in mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On a 375px-wide viewport (iPhone SE), all widgets are visible and readable without horizontal scrolling.",
+        "The clock, calendar, weather, and upload button do not overlap each other on small screens.",
+        "Touch targets (navigation arrows, upload button, calendar nav) are at least 44x44px."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any file listed under frontend.immutablePaths.",
+    "Service worker must not interfere with ICP canister API calls (network requests to the IC should always go to the network, not be served from cache)."
+  ],
+  "nonGoals": [
+    "Publishing to the Apple App Store or Google Play Store.",
+    "Native mobile app development (React Native, Flutter, etc.).",
+    "Push notifications.",
+    "Background sync or offline data mutations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "App icon for Dynamic Wallpaper PWA — dark background with a stylized glowing clock face and layered landscape silhouette, flat design (pwa-icon.dim_512x512.png)",
+      "App icon for Dynamic Wallpaper PWA — same design scaled down (pwa-icon-192.dim_192x192.png)",
+      "App icon for Dynamic Wallpaper PWA — Apple touch icon version, same design (apple-touch-icon.dim_180x180.png)"
+    ],
+    "edits": []
+  }
+}
